@@ -25,6 +25,7 @@ If this file grows past its size budget, split detail into
 | `mise` | Running project tasks | Toolchain + task runner reading `.config/mise/conf.d/*.toml` |
 | `ruff` | Before finishing any edit | Lint, import sorting, formatting (`ruff.toml`, py313) |
 | `ty` | After changing types or signatures | Static type check (`ty.toml`, warnings are errors) |
+| `pre-commit` | Before/after commits | Runs hook checks from `.pre-commit-config.yaml`; not pinned — `uvx pre-commit install` to enable |
 | `pytest` | After behaviour changes | Test suite with coverage; `asyncio_mode = "auto"` |
 | `pyreorder` | `mise format` | Orders class members (public/protected/private) |
 | `rumdl` | `mise format-md` | Markdown lint/format |

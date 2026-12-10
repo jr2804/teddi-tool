@@ -123,8 +123,6 @@ servers, skills, and runtimes used during development.
 
 ## Project rules
 
-_Always-injected_ — keep minimal. Everything else → `.agents/` files.
-
 1. **Async-first.** `TeddiClient` methods are `async` and need `async with TeddiClient(...)`;
    `_get_client()` raises `RuntimeError` otherwise. CLI commands wrap calls in `asyncio.run()`.
 2. **One HTTP layer.** TEDDI traffic goes through `create_cached_teddi_async_client()`
@@ -144,6 +142,11 @@ _Always-injected_ — keep minimal. Everything else → `.agents/` files.
 8. **Toolchain contract.** Python ≥ 3.13 only (`requires-python`, CI tests 3.13–3.15); line
    length 100, Google docstrings, ruff preview rules (`ruff.toml`); type checking uses
    `ty.toml` with `error-on-warning = true`.
+9. **Pre-commit hooks.** `.pre-commit-config.yaml` runs on commit (codespell, ruff + ruff-format,
+   YAML/TOML checks, EOF/whitespace fixes). Not pinned in mise or dev deps — install with
+   `uvx pre-commit install` (or `pip install pre-commit` on a global env) once; `uvx pre-commit
+   run --all-files` to check everything. Keep hook config in sync with the `mise lint`/`spell`
+   tasks.
 
 ## ⛔ No Patching
 
